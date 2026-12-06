@@ -31,13 +31,14 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#simulator">3D Simulator</a>
-        <a href="#hardware">Lab Build</a>
-        <a href="#mechanical">3D STL Model</a>
-        <a href="#pcb">Custom PCB</a>
-        <a href="#control">Control &amp; Code</a>
-        <a href="#future">Future Work</a>
-        <a href="#team">Team</a>
+        <a href="#intro">Intro</a>
+        <a href="#simulator">3D Sim</a>
+        <a href="#hardware">Prototype</a>
+        <a href="#pcb">PCB</a>
+        <a href="#control">Code</a>
+        <a href="#results">Results</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#conclusion">Conclusion</a>
       </nav>
       <span class="nav-pill">CH552 • 50 Hz PD</span>
     </div>
@@ -52,7 +53,7 @@
           <div class="reveal in-view">
             <div class="eyebrow">
               <span class="eyebrow-dot"></span>
-              KFUPM • EE390 • Supervised by Dr. Ali Abeladi
+              KFUPM • EE390: Digital Systems Engineering (Term 261) • Dr. Ali Abeladi
             </div>
             <h1>
               <span class="gold-gradient">Golden Ball</span><br />
@@ -116,6 +117,67 @@
           <div class="spec-box reveal reveal-delay-3">
             <div class="spec-val">5 V PCB</div>
             <div class="spec-label">Power bank → Rev. F carrier</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction & Objectives (EE390 Final Report Sections 1 & 2) -->
+    <section id="intro">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Final Report • Introduction &amp; Objectives</div>
+          <h2>Problem Statement &amp; Engineering Objectives</h2>
+          <p>
+            Balancing a free-rolling sphere on a 2-axis tilting surface is a classic benchmark in digital
+            control and embedded systems engineering: because plate angle produces ball acceleration, the
+            plant behaves as an inherently unstable <strong>double integrator</strong> that requires fast,
+            noise-immune closed-loop feedback.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card reveal">
+            <h3>Introduction</h3>
+            <p>
+              For <strong>EE390: Digital Systems Engineering (Term 261)</strong> at KFUPM, we designed and
+              built <strong>Golden Ball</strong> — a fully self-contained, battery-powered 2-DOF ball-and-plate
+              stabilization prototype. Rather than using an expensive industrial PLC or camera vision pipeline,
+              our system runs directly on an 8-bit <strong>WCH CH552</strong> (8051 core) microcontroller
+              inside an Adafruit QT Py board.
+            </p>
+            <p>
+              A 300 mm 4-wire resistive touchscreen senses the ball's real-time <code>(x, y)</code> position
+              and contact state through 4 multiplexed ADC pins, while two high-torque <strong>MG996R 20 kg</strong>
+              servos actuate a custom 3D-printed universal gimbal powered cleanly via our custom KiCad PCB
+              from a standard 5 V power bank.
+            </p>
+          </div>
+
+          <div class="card card-gold reveal reveal-delay-1">
+            <h3>Project Objectives</h3>
+            <ul class="feature-list">
+              <li>
+                <span class="bullet-dot"></span>
+                <span><strong>Real-Time 50 Hz Closed-Loop Control:</strong> Stabilize a steel sphere at the center of a 300 mm platform and recover rapidly from corner drops or hand disturbances.</span>
+              </li>
+              <li>
+                <span class="bullet-dot"></span>
+                <span><strong>Low-Level C Firmware on 8-Bit Hardware:</strong> Implement fixed-point PD control, EMA noise filtering, resistive-screen multiplexing, and 50 Hz PWM in clean, explainable C (Arduino/CH55xduino &amp; bare-metal Keil C51).</span>
+              </li>
+              <li>
+                <span class="bullet-dot"></span>
+                <span><strong>Custom 3D-Printed Mechanics:</strong> Engineer a low-backlash 2-DOF universal gimbal, orthogonal servo towers, pushrod linkages, and a tight-fit screen cradle.</span>
+              </li>
+              <li>
+                <span class="bullet-dot"></span>
+                <span><strong>Custom PCB Power Distribution (Bonus):</strong> Design a DRC-clean 2-layer KiCad carrier board (<code>Servo-Carrier</code> Rev. F) fabricated via KFUPM DRL to prevent servo-induced MCU brownouts.</span>
+              </li>
+              <li>
+                <span class="bullet-dot"></span>
+                <span><strong>Verification &amp; Documentation:</strong> Test each subsystem, verify end-to-end balancing performance, and document limitations, future improvements, and design files.</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -227,21 +289,21 @@
     <section id="hardware">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-kicker">Physical Prototype — KFUPM EE390 Lab</div>
-          <h2>From CAD Assembly to Real Hardware</h2>
+          <div class="section-kicker">Implementation • Physical Prototype (KFUPM Lab)</div>
+          <h2>Live Demo &amp; Real Hardware Build</h2>
           <p>
-            Photos of our assembled 3D-printed platform, universal gimbal linkage, MG996R 20 kg servos,
-            FPC resistive touchscreen breakout, and CH552 QT Py testing on the KFUPM lab bench. Click any
-            photo to inspect full-size.
+            Watch our real Golden Ball prototype catch and balance the steel sphere on a continuous trimmed
+            loop, alongside close-up photos of the assembled 3D-printed gimbal, MG996R 20 kg servos, pushrods,
+            and QT Py CH552 integration.
           </p>
         </div>
 
         <div class="video-feature reveal" style="margin-bottom:22px;">
           <div class="viewer-toolbar">
-            <span class="viewer-title">LIVE HARDWARE DEMO — GOLDEN BALL BALANCING IN REAL TIME (KFUPM LAB)</span>
-            <span class="sim-badge">Real Physical Rig</span>
+            <span class="viewer-title">LIVE HARDWARE DEMO — DISTURBANCE RECOVERY LOOP (7.5s)</span>
+            <span class="sim-badge">Auto-Looping</span>
           </div>
-          <video class="demo-video" controls playsinline preload="metadata" poster="assets/photos/top-view-screen.jpg">
+          <video id="demoVideo" class="demo-video" autoplay muted loop playsinline controls preload="auto" poster="assets/photos/gimbal-servos.jpg">
             <source src="assets/demo.mp4" type="video/mp4" />
           </video>
         </div>
@@ -260,30 +322,6 @@
             <div class="gallery-cap">
               <strong>Pushrod Linkage &amp; QT Py CH552</strong>
               <span>Direct FPC ribbon breakout to analog pins A0–A3 and servo PWM</span>
-            </div>
-          </div>
-
-          <div class="gallery-item g-span-4 reveal" data-full="assets/photos/top-view-screen.jpg" data-caption="Top-down view of the 300 mm 4-wire resistive touchscreen tray, steel sphere, FPC cable, and QT Py CH552.">
-            <img src="assets/photos/top-view-screen.jpg" alt="Top view of 300 mm resistive screen and metal ball" />
-            <div class="gallery-cap">
-              <strong>300 mm Resistive Screen Tray</strong>
-              <span>Tight-fit bezel with steel sphere &amp; 4-wire FPC ribbon</span>
-            </div>
-          </div>
-
-          <div class="gallery-item g-span-4 reveal reveal-delay-1" data-full="assets/photos/placing-ball.jpg" data-caption="Dropping the steel ball at the corner of the resistive screen to test step-response settling.">
-            <img src="assets/photos/placing-ball.jpg" alt="Placing the ball at the corner of the balancing screen" />
-            <div class="gallery-cap">
-              <strong>Corner Step-Response Test</strong>
-              <span>Verifying bumpless contact detection &amp; rapid damping</span>
-            </div>
-          </div>
-
-          <div class="gallery-item g-span-4 reveal reveal-delay-2" data-full="assets/photos/lab-bench-scope.jpg" data-caption="Assembled Golden Ball rig on the KFUPM EE390 lab bench alongside the digital oscilloscope.">
-            <img src="assets/photos/lab-bench-scope.jpg" style="object-position: 82% center;" alt="Golden Ball rig on KFUPM lab bench next to oscilloscope" />
-            <div class="gallery-cap">
-              <strong>KFUPM Lab Bench Integration</strong>
-              <span>PWM &amp; signal timing verification with bench oscilloscope</span>
             </div>
           </div>
         </div>
@@ -392,11 +430,15 @@
           </div>
 
           <div class="card reveal reveal-delay-1">
-            <h3>Power &amp; Board Specifications</h3>
+            <h3>PCB Design Decisions &amp; DRC Notes (DRL Bonus)</h3>
             <p>
-              A single <strong>5 V USB power bank</strong> connects into the board's USB-C power input,
-              splitting into dedicated high-current 5 V traces for the MG996R servos and a clean 5 V
-              supply to the QT Py CH552 (regulated onboard to 3.3 V for the MCU and touchscreen).
+              Designed in <strong>KiCad 10.0.7</strong> and prepared for fabrication at KFUPM's
+              <strong>Dream Realization Lab (DRL)</strong>. A single <strong>5 V USB power bank</strong>
+              feeds the USB-C receptacle, splitting into dedicated high-current 5 V buses for the two
+              MG996R servos and the QT Py CH552 so inductive servo surges do not brown out the MCU.
+              Component placement groups the USB-C input, servo 3-pin headers, QT Py socket, and 4-pin
+              touchscreen header to minimize trace crossings and pass all DRC checks (<code>0.20 mm</code>
+              clearance, <code>0.21 mm</code> minimum trace width).
             </p>
             <div class="table-wrap" style="margin-top:14px;">
               <table>
@@ -900,31 +942,143 @@ void main(void)
       </div>
     </section>
 
-    <!-- Future Work & Real-World Applications -->
-    <section id="future">
+    <!-- Tests & Verification Results (EE390 Final Report Section) -->
+    <section id="results">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-kicker">Next Iterations &amp; Impact</div>
-          <h2>Future Work &amp; Practical Applications</h2>
+          <div class="section-kicker">Final Report • Tests &amp; Verification Results</div>
+          <h2>System Verification &amp; Troubleshooting</h2>
           <p>
-            Extending Golden Ball from a static tabletop balancer into an IMU-stabilized platform capable
-            of operating on tilted, vibrating, or moving surfaces.
+            Every hardware and software subsystem was tested individually before closed-loop integration,
+            followed by disturbance-rejection testing on the physical Golden Ball rig.
           </p>
         </div>
 
-        <div class="card card-gold reveal" style="margin-bottom:24px;">
-          <span class="app-tag">Primary Roadmap Upgrade • Try it in Gyro Ship-Deck Mode Above!</span>
-          <h3>Gyroscope &amp; IMU Integration — Balancing on Any Tilted Surface</h3>
+        <div class="card reveal" style="margin-bottom:24px;">
+          <h3>Verification Test Matrix</h3>
+          <div class="table-wrap" style="margin-top:12px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subsystem Test</th>
+                  <th>Method &amp; Input</th>
+                  <th>Observed Result</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Touchscreen ADC &amp; Crosstalk</strong></td>
+                  <td>Swept steel ball across 300 mm X/Y span with 200 µs settle, dummy read, and 2-sample average.</td>
+                  <td>Clean linear <code>0–255</code> coordinates with ±1 count noise floor; zero X/Y channel bleed.</td>
+                  <td><code style="color:#34d399;">PASS</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Contact Detection (Z1/Z2)</strong></td>
+                  <td>Placed and lifted steel sphere repeatedly while logging <code>255 - (z2 - z1)</code>.</td>
+                  <td><code>contact == 0</code> when empty; reliably positive with ball on plate; plate eases smoothly to <code>levelUs</code> when lifted.</td>
+                  <td><code style="color:#34d399;">PASS</code></td>
+                </tr>
+                <tr>
+                  <td><strong>50 Hz Servo PWM &amp; Neutral</strong></td>
+                  <td>Calibrated level pulse widths and verified 20 ms refresh period on bench oscilloscope.</td>
+                  <td>Plate sits mechanically flat at <code>1395 µs</code> (X) and <code>1565 µs</code> (Y); smooth step response within <code>±90 / ±60 µs</code> limits.</td>
+                  <td><code style="color:#34d399;">PASS</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Corner Disturbance Recovery</strong></td>
+                  <td>Pushed/dropped steel ball to corner edge during live run (see looping demo video above).</td>
+                  <td>Rapidly catches ball, damps overshoot via <code>Kd = {36, 26}</code>, and settles cleanly inside ±5 count center deadband in ~1.5–2.5 s.</td>
+                  <td><code style="color:#34d399;">PASS</code></td>
+                </tr>
+                <tr>
+                  <td><strong>5 V Power-Bank Load Test</strong></td>
+                  <td>Repeated simultaneous dual-servo reversals powered through <code>Servo-Carrier</code> Rev. F PCB.</td>
+                  <td>Stable 5 V rail across both MG996R servos and QT Py CH552 with zero MCU resets or brownouts.</td>
+                  <td><code style="color:#34d399;">PASS</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <h3>Issue 1: Servo Brownouts</h3>
+            <p>
+              <strong>Cause:</strong> Breadboard jumper resistance caused voltage dips whenever both 20 kg servos reversed.<br />
+              <strong>Fix:</strong> Designed custom <code>Servo-Carrier</code> PCB with wide parallel 5 V power rails from the power bank.
+            </p>
+          </div>
+          <div class="card reveal reveal-delay-1">
+            <h3>Issue 2: Derivative Jitter</h3>
+            <p>
+              <strong>Cause:</strong> Raw ADC steps and channel crosstalk amplified into high-frequency servo shaking via <code>Kd</code>.<br />
+              <strong>Fix:</strong> Added 200 µs settling delay, discarded 1st ADC read, averaged 2 reads, and added 50/50 EMA filtering on position &amp; velocity.
+            </p>
+          </div>
+          <div class="card reveal reveal-delay-2">
+            <h3>Issue 3: Landing Kick</h3>
+            <p>
+              <strong>Cause:</strong> Dropping the ball at a new location created a massive single-frame velocity spike.<br />
+              <strong>Fix:</strong> Added <code>ballOnPlate</code> state tracking to reset filtered position and zero velocity upon first contact, plus ±15 µs slew limiting.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Limitations & Future Work (EE390 Final Report Section) -->
+    <section id="limitations">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Final Report • Limitations &amp; Future Work</div>
+          <h2>Current Limitations &amp; Engineering Roadmap</h2>
           <p>
-            Currently, the controller assumes the base sits on a fixed, flat table using static neutral
-            offsets (<code>levelUs = {1395, 1565}</code>). Mounting a 6-axis IMU/gyroscope (such as an
-            <strong>MPU-6050</strong> or <strong>BMI160</strong> via the QT Py's STEMMA QT I²C port)
-            continuously tracks true pitch and roll relative to gravity using sensor fusion.
+            Honest evaluation of the hardware and control constraints observed during testing, paired with
+            targeted upgrades for future iterations.
           </p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:24px;">
+          <div class="card reveal">
+            <span class="app-tag">Limitation 1 • Gravity Reference</span>
+            <h3>No Gyroscope / IMU Sensor</h3>
+            <p>
+              The platform assumes its base rests on a flat, stationary table using fixed neutral offsets
+              (<code>levelUs</code>). Without an IMU/gyroscope to measure true gravity orientation, tilting
+              or moving the baseplate introduces an unmeasured bias that the controller cannot reject.
+            </p>
+          </div>
+          <div class="card reveal reveal-delay-1">
+            <span class="app-tag">Limitation 2 • Sensing Resolution</span>
+            <h3>8-Bit ADC Quantization &amp; Single Touch</h3>
+            <p>
+              The CH552's 8-bit ADC divides the 300 mm span into 256 steps (~1.2 mm/count), requiring a ±5 count
+              deadband to avoid buzz. In addition, a 4-wire resistive sheet tracks only one contact point and
+              requires sufficient ball mass (steel sphere) to bridge the conductive layers reliably.
+            </p>
+          </div>
+          <div class="card reveal reveal-delay-2">
+            <span class="app-tag">Limitation 3 • Actuators &amp; Controller</span>
+            <h3>Servo Backlash &amp; No Integral Term</h3>
+            <p>
+              Hobby MG996R gearboxes exhibit slight mechanical play and are capped at a 50 Hz PWM update rate.
+              Because the simplified controller uses PD without an <code>I</code> term, tiny leveling errors can
+              leave a small steady-state offset (~2–3 counts) unless <code>levelUs</code> is manually trimmed.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-gold reveal" style="margin-bottom:24px;">
+          <span class="app-tag">Primary Future Upgrade • Preview in Gyro Ship-Deck Mode Above</span>
+          <h3>Adding a 6-Axis Gyroscope / IMU — Balancing on Any Tilted or Moving Surface</h3>
           <p>
-            This enables a <strong>cascaded control loop</strong>: a fast inner attitude loop counter-tilts
-            the gimbal against base slopes, ocean swell, or hand movement, while the outer PD loop holds the
-            Golden Ball at center — allowing full operation on ramps, vehicles, or handheld rigs.
+            Mounting a compact 6-axis IMU (such as an <strong>MPU-6050</strong> or <strong>BMI160</strong>
+            via the QT Py's STEMMA QT I²C port) enables real-time sensor fusion of true pitch and roll relative
+            to gravity. With a <strong>cascaded control loop</strong> — a fast inner attitude loop counter-tilting
+            against base inclination and an outer PD loop centering the ball — Golden Ball can balance reliably
+            on ramps, moving vehicles, boats, or handheld mounts.
           </p>
         </div>
 
@@ -957,51 +1111,83 @@ void main(void)
       </div>
     </section>
 
-    <!-- Team -->
-    <section id="team">
+    <!-- Conclusion, Team, AI Transparency & References -->
+    <section id="conclusion">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-kicker">Project Team &amp; Supervision</div>
-          <h2>EE390 — KFUPM</h2>
+          <div class="section-kicker">Final Report • Conclusion, Contributions &amp; References</div>
+          <h2>Conclusion &amp; Project Summary</h2>
           <p>
-            Developed for <strong>EE390</strong> at <strong>King Fahd University of Petroleum &amp; Minerals</strong>
-            under the supervision of <strong>Dr. Ali Abeladi</strong>.
+            Summary of engineering outcomes, team contributions, transparent AI-tool disclosure, and
+            technical references.
           </p>
         </div>
 
-        <div class="grid-3" style="margin-bottom:20px;">
+        <div class="card card-gold reveal" style="margin-bottom:24px;">
+          <h3>Conclusion</h3>
+          <p>
+            The <strong>Golden Ball</strong> project successfully demonstrates a complete hardware–software
+            embedded control system built from the ground up for EE390 at KFUPM. By pairing a 3D-printed
+            universal gimbal, a custom KiCad power-distribution PCB (<code>Servo-Carrier</code> Rev. F), a
+            300 mm 4-wire resistive touchscreen, and a clean 50 Hz fixed-point PD controller on an 8-bit
+            CH552 microcontroller, the prototype reliably catches and stabilizes a steel sphere in real time.
+            All mechanical CAD models, Gerber manufacturing files, and complete C source code are documented
+            and downloadable directly on this page.
+          </p>
+        </div>
+
+        <div class="grid-3" id="team" style="margin-bottom:20px;">
           <div class="card team-card reveal">
             <div class="avatar">AS</div>
             <div>
               <div class="team-name">Abdullah Siddiqui</div>
-              <div class="team-role">EE390 Project Team • KFUPM</div>
+              <div class="team-role">Embedded C Firmware, PD Tuning &amp; Integration</div>
             </div>
           </div>
           <div class="card team-card reveal reveal-delay-1">
             <div class="avatar">AS</div>
             <div>
               <div class="team-name">Abdulrahman Siddiqui</div>
-              <div class="team-role">EE390 Project Team • KFUPM</div>
+              <div class="team-role">3D CAD Gimbal Design, 3D Printing &amp; Assembly</div>
             </div>
           </div>
           <div class="card team-card reveal reveal-delay-2">
             <div class="avatar">MT</div>
             <div>
               <div class="team-name">Moneer Toha</div>
-              <div class="team-role">EE390 Project Team • KFUPM</div>
+              <div class="team-role">Custom KiCad PCB Design, Power &amp; Hardware Testing</div>
             </div>
           </div>
         </div>
 
-        <div class="card reveal" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
-          <div>
-            <div class="team-role" style="text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); font-family:var(--font-mono); font-size:0.75rem;">Course Instructor</div>
-            <div class="team-name" style="font-size:1.15rem; margin-top:2px;">Dr. Ali Abeladi</div>
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="card reveal">
+            <h3>Supervision &amp; Course</h3>
+            <p style="margin-bottom:6px;"><strong>Instructor:</strong> Dr. Ali Abeladi</p>
+            <p style="margin-bottom:6px;"><strong>Course:</strong> EE390 — Digital Systems Engineering (Term 261)</p>
+            <p><strong>Institution:</strong> King Fahd University of Petroleum &amp; Minerals (KFUPM)</p>
           </div>
-          <div style="text-align:right;">
-            <div class="team-name" style="font-size:1rem;">King Fahd University of Petroleum &amp; Minerals</div>
-            <div class="team-role">EE390 • Golden Ball — 2-DOF Ball Balancing System</div>
+          <div class="card reveal reveal-delay-1">
+            <h3>AI Use Transparency Statement</h3>
+            <p>
+              In accordance with EE390 Section 8 guidelines, AI coding assistants were used to help refactor
+              and document the C firmware, translate the Arduino sketch into bare-metal Keil C51, and build
+              this interactive GitHub Pages showcase website. All hardware design, soldering, calibration,
+              testing, and code verification were performed and understood by the team.
+            </p>
           </div>
+        </div>
+
+        <div class="card reveal" id="references">
+          <h3>References</h3>
+          <ol style="margin:10px 0 0; padding-left:20px; color:var(--text-muted); font-size:0.9rem; display:flex; flex-direction:column; gap:8px;">
+            <li>WCH (Nanjing Qinheng Microelectronics), <em>CH552 Enhanced E8051 Core USB Microcontroller Datasheet</em>, Rev. 2.5.</li>
+            <li>Adafruit Industries, <em>Adafruit QT Py CH552 Pinout &amp; Technical Documentation</em>, Adafruit Learning System.</li>
+            <li>Deqing Sun, <em>ch55xduino: Arduino Core &amp; Servo Library for WCH CH55x Microcontrollers</em>, GitHub.</li>
+            <li>Texas Instruments, <em>Using Resistive Touch Screens for Human/Machine Interface (SBAA155A)</em>, Application Report.</li>
+            <li>KiCad EDA, <em>KiCad 10 Pcbnew &amp; Gerber Manufacturing Output Documentation</em>, kicad.org.</li>
+            <li>KFUPM EE390 Course Staff &amp; Dream Realization Lab (DRL), <em>EE390 Final Design Project Guidelines — Term 261</em>, drl.dtv.sa.</li>
+          </ol>
         </div>
       </div>
     </section>
