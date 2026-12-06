@@ -1,6 +1,6 @@
-# Golden Ball — 2-DOF Ball Balancing System (EE390, KFUPM)
+# Project Golden Ball — 2-DOF Ball Balancing System (EE390, KFUPM)
 
-Project showcase website for **Golden Ball**, a 2-DOF real-time ball balancing platform developed for **EE390** at **King Fahd University of Petroleum & Minerals (KFUPM)** under the supervision of **Dr. Ali Albeladi**.
+Project showcase website for **Project Golden Ball**, a 2-DOF real-time ball balancing platform developed for **EE390** at **King Fahd University of Petroleum & Minerals (KFUPM)** under the supervision of **Dr. Ali Albeladi**.
 
 ## Team
 - **Abdullah Siddiqui**
