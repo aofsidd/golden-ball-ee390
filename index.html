@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Ball — EE390 2-DOF Ball Balancing System | KFUPM</title>
+  <meta name="description" content="Golden Ball: Interactive 3D showcase of a 2-DOF closed-loop PD ball balancing system built with an Adafruit QT Py CH552, 4-wire resistive touchscreen, dual MG996R 20 kg servos, custom KiCad PCB, and 3D-printed gimbal for EE390 at KFUPM." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span>
+          Golden Ball
+          <span class="brand-sub">KFUPM • EE390</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#simulator">3D Simulator</a>
+        <a href="#hardware">Lab Build</a>
+        <a href="#mechanical">3D STL Model</a>
+        <a href="#pcb">Custom PCB</a>
+        <a href="#control">Control &amp; Code</a>
+        <a href="#future">Future Work</a>
+        <a href="#team">Team</a>
+      </nav>
+      <span class="nav-pill">CH552 • 50 Hz PD</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" style="border-top:none;">
+      <canvas id="heroParticles" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="reveal in-view">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              KFUPM • EE390 • Supervised by Dr. Ali Abeladi
+            </div>
+            <h1>
+              <span class="gold-gradient">Golden Ball</span><br />
+              Ball Balancing System
+            </h1>
+            <p class="hero-lead">
+              A 2-degree-of-freedom real-time ball-and-plate control platform powered by an
+              <strong>Adafruit QT Py CH552</strong>, a <strong>300 mm 4-wire resistive touchscreen</strong>,
+              two <strong>MG996R 20 kg servos</strong>, a <strong>custom 2-layer KiCad PCB</strong>, and a
+              <strong>3D-printed universal gimbal</strong> running a fixed-point 50 Hz PD controller.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#simulator">Launch 3D Physics Simulator</a>
+              <a class="btn btn-secondary" href="#mechanical">Inspect 3D STL Mesh</a>
+              <a class="btn btn-secondary" href="#hardware">View Real Hardware</a>
+            </div>
+            <div class="hero-meta">
+              <span><strong>Team:</strong> Abdullah Siddiqui, Abdulrahman Siddiqui, Moneer Toha</span>
+              <span><strong>Institution:</strong> King Fahd University of Petroleum &amp; Minerals</span>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal in-view reveal-delay-1">
+            <div class="hero-visual-inner">
+              <div class="cad-stage">
+                <img src="assets/cad-exploded.jpg" alt="Exploded 3D CAD assembly of the Golden Ball 2-DOF balancing platform, universal gimbal, linkages, and dual servos" />
+                <button class="hotspot active" style="left:56%;top:17%;" data-hs="0" type="button" aria-label="Touchscreen tray">1</button>
+                <button class="hotspot" style="left:38%;top:26%;" data-hs="1" type="button" aria-label="FPC breakout">2</button>
+                <button class="hotspot" style="left:50%;top:52%;" data-hs="2" type="button" aria-label="Universal gimbal">3</button>
+                <button class="hotspot" style="left:65%;top:62%;" data-hs="3" type="button" aria-label="Pushrod linkage">4</button>
+                <button class="hotspot" style="left:39%;top:66%;" data-hs="4" type="button" aria-label="MG996R servo">5</button>
+              </div>
+              <div class="hotspot-card" id="hotspotCard">
+                <div>
+                  <div class="hotspot-title" id="hsTitle">1. 300 mm Tight-Fit Touchscreen Tray</div>
+                  <div class="hotspot-desc" id="hsDesc">Custom 3D-printed cradle housing the 4-wire resistive glass sheet with raised safety walls.</div>
+                </div>
+                <span class="hotspot-badge" id="hsTag">Click pins 1–5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="specs-strip">
+          <div class="spec-box reveal">
+            <div class="spec-val" data-count="50" data-suffix=" Hz">50 Hz</div>
+            <div class="spec-label">Closed-loop PD rate (20 ms)</div>
+          </div>
+          <div class="spec-box reveal reveal-delay-1">
+            <div class="spec-val">CH552</div>
+            <div class="spec-label">8-bit 8051 MCU (QT Py)</div>
+          </div>
+          <div class="spec-box reveal reveal-delay-1">
+            <div class="spec-val" data-count="20" data-prefix="2 × " data-suffix=" kg">2 × 20 kg</div>
+            <div class="spec-label">MG996R servos (P3.0 &amp; P3.1)</div>
+          </div>
+          <div class="spec-box reveal reveal-delay-2">
+            <div class="spec-val" data-count="300" data-suffix=" mm">300 mm</div>
+            <div class="spec-label">4-wire resistive touchscreen</div>
+          </div>
+          <div class="spec-box reveal reveal-delay-3">
+            <div class="spec-val">5 V PCB</div>
+            <div class="spec-label">Power bank → Rev. F carrier</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live 3D Kinematic Ball-Balancer Simulator -->
+    <section id="simulator">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Real-Time 3D WebGL Kinematics</div>
+          <h2>Interactive 3D Ball-Balancing Simulator</h2>
+          <p>
+            Click anywhere on the tilting 3D glass touchscreen to drop the Golden Ball, or orbit around
+            the mechanism to watch the two orthogonal <strong>MG996R servo horns</strong>,
+            <strong>pushrod linkages</strong>, and <strong>universal gimbal</strong> move in real time.
+            Try <strong>Gyro Ship-Deck</strong> mode to preview our gyroscope future-work upgrade!
+          </p>
+        </div>
+
+        <div class="sim-layout">
+          <div class="sim-stage-card reveal">
+            <div class="sim-topbar">
+              <span>Click plate to drop ball • Right-drag or orbit around rig</span>
+              <div class="btn-row">
+                <button class="btn btn-secondary btn-sm active-mode" data-cam="iso" type="button">Isometric</button>
+                <button class="btn btn-secondary btn-sm" data-cam="top" type="button">Top-Down</button>
+                <button class="btn btn-secondary btn-sm" data-cam="gimbal" type="button">Gimbal Close-Up</button>
+              </div>
+              <span class="sim-badge" id="simModeBadge">50 Hz PD Active</span>
+            </div>
+            <div id="sim3dHost"></div>
+            <div class="scope-bar">
+              <div class="scope-head">
+                <span>LIVE DIGITAL OSCILLOSCOPE — POSITION RESPONSE (0–255 ADC)</span>
+                <span class="scope-legend">
+                  <span class="leg-x">━━ X(t)</span>
+                  <span class="leg-y">━━ Y(t)</span>
+                </span>
+              </div>
+              <canvas id="scopeCanvas" width="700" height="76"></canvas>
+            </div>
+          </div>
+
+          <div class="card sim-controls reveal reveal-delay-1">
+            <h3>Controller Mode &amp; Live Gains</h3>
+            <div class="mode-pills">
+              <button class="btn btn-secondary btn-sm active-mode" data-simmode="center" type="button">Center Balance</button>
+              <button class="btn btn-secondary btn-sm" data-simmode="circle" type="button">Circle Orbit</button>
+              <button class="btn btn-secondary btn-sm" data-simmode="fig8" type="button">Figure-8 Path</button>
+              <button class="btn btn-secondary btn-sm" data-simmode="gyro" type="button">Gyro Ship-Deck</button>
+              <button class="btn btn-secondary btn-sm" data-simmode="square" type="button">Square Patrol</button>
+              <button class="btn btn-secondary btn-sm" data-simmode="ponly" type="button">P-Only (Kd=0!)</button>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Proportional Gain (<code>Kp</code>)</span>
+                <output id="kpOut">2.0</output>
+              </div>
+              <input id="kpSlider" type="range" min="0.5" max="6" step="0.5" value="2" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Derivative Gain X / Y (<code>Kd</code>)</span>
+                <output id="kdOut">36 / 26</output>
+              </div>
+              <input id="kdSlider" type="range" min="0" max="60" step="2" value="36" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Center Deadband (ADC counts)</span>
+                <output id="dbOut">±5</output>
+              </div>
+              <input id="dbSlider" type="range" min="0" max="15" step="1" value="5" />
+            </div>
+
+            <div class="telemetry-grid">
+              <div class="tele-item">
+                <div class="tele-k">Ball Position (ADC)</div>
+                <div class="tele-v" id="telePos">X=126 Y=102</div>
+              </div>
+              <div class="tele-item">
+                <div class="tele-k">Controller State</div>
+                <div class="tele-v gold" id="teleState">Balanced</div>
+              </div>
+              <div class="tele-item">
+                <div class="tele-k">Left Servo (P3.1)</div>
+                <div class="tele-v" id="teleLeft">1395 us</div>
+              </div>
+              <div class="tele-item">
+                <div class="tele-k">Bottom Servo (P3.0)</div>
+                <div class="tele-v" id="teleBottom">1565 us</div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" id="btnDropCorner" type="button">Drop at Corner</button>
+              <button class="btn btn-secondary btn-sm" id="btnNudge" type="button">Impulse Flick</button>
+              <button class="btn btn-secondary btn-sm" id="btnResetSim" type="button">Reset Defaults</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Hardware Lab Build Gallery -->
+    <section id="hardware">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Physical Prototype — KFUPM EE390 Lab</div>
+          <h2>From CAD Assembly to Real Hardware</h2>
+          <p>
+            Photos of our assembled 3D-printed platform, universal gimbal linkage, MG996R 20 kg servos,
+            FPC resistive touchscreen breakout, and CH552 QT Py testing on the KFUPM lab bench. Click any
+            photo to inspect full-size.
+          </p>
+        </div>
+
+        <div class="video-feature reveal" style="margin-bottom:22px;">
+          <div class="viewer-toolbar">
+            <span class="viewer-title">LIVE HARDWARE DEMO — GOLDEN BALL BALANCING IN REAL TIME (KFUPM LAB)</span>
+            <span class="sim-badge">Real Physical Rig</span>
+          </div>
+          <video class="demo-video" controls playsinline preload="metadata" poster="assets/photos/top-view-screen.jpg">
+            <source src="assets/demo.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item g-span-6 reveal" data-full="assets/photos/gimbal-servos.jpg" data-caption="Dual orthogonal MG996R 20 kg servos, black 3D-printed vertical pushrods, and white central universal gimbal.">
+            <img src="assets/photos/gimbal-servos.jpg" alt="Close-up of MG996R servos, linkages, and 3D-printed gimbal" />
+            <div class="gallery-cap">
+              <strong>Dual Servo &amp; Gimbal Mechanism</strong>
+              <span>Orthogonal MG996R 20 kg actuators driving the 2-DOF universal joint</span>
+            </div>
+          </div>
+
+          <div class="gallery-item g-span-6 reveal reveal-delay-1" data-full="assets/photos/servo-linkage-qtpy.jpg" data-caption="Left servo tower, clevis pushrod, under-plate FPC breakout board, and Adafruit QT Py CH552 microcontroller.">
+            <img src="assets/photos/servo-linkage-qtpy.jpg" alt="Servo linkage, FPC breakout, and QT Py CH552 wiring" />
+            <div class="gallery-cap">
+              <strong>Pushrod Linkage &amp; QT Py CH552</strong>
+              <span>Direct FPC ribbon breakout to analog pins A0–A3 and servo PWM</span>
+            </div>
+          </div>
+
+          <div class="gallery-item g-span-4 reveal" data-full="assets/photos/top-view-screen.jpg" data-caption="Top-down view of the 300 mm 4-wire resistive touchscreen tray, steel sphere, FPC cable, and QT Py CH552.">
+            <img src="assets/photos/top-view-screen.jpg" alt="Top view of 300 mm resistive screen and metal ball" />
+            <div class="gallery-cap">
+              <strong>300 mm Resistive Screen Tray</strong>
+              <span>Tight-fit bezel with steel sphere &amp; 4-wire FPC ribbon</span>
+            </div>
+          </div>
+
+          <div class="gallery-item g-span-4 reveal reveal-delay-1" data-full="assets/photos/placing-ball.jpg" data-caption="Dropping the steel ball at the corner of the resistive screen to test step-response settling.">
+            <img src="assets/photos/placing-ball.jpg" alt="Placing the ball at the corner of the balancing screen" />
+            <div class="gallery-cap">
+              <strong>Corner Step-Response Test</strong>
+              <span>Verifying bumpless contact detection &amp; rapid damping</span>
+            </div>
+          </div>
+
+          <div class="gallery-item g-span-4 reveal reveal-delay-2" data-full="assets/photos/lab-bench-scope.jpg" data-caption="Assembled Golden Ball rig on the KFUPM EE390 lab bench alongside the digital oscilloscope.">
+            <img src="assets/photos/lab-bench-scope.jpg" style="object-position: 82% center;" alt="Golden Ball rig on KFUPM lab bench next to oscilloscope" />
+            <div class="gallery-cap">
+              <strong>KFUPM Lab Bench Integration</strong>
+              <span>PWM &amp; signal timing verification with bench oscilloscope</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mechanical Design & Interactive 3D STL Viewer -->
+    <section id="mechanical">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Interactive CAD Inspector</div>
+          <h2>3D-Printed Assembly &amp; Live Cross-Section Slicer</h2>
+          <p>
+            Orbit, zoom, switch materials (including Matte White PLA matching our print), or drag the
+            <strong>live cross-section slicer</strong> to cut right through our actual 3D-printed STL file.
+          </p>
+        </div>
+
+        <div class="grid-asymmetric">
+          <div class="viewer-frame reveal">
+            <div class="viewer-toolbar">
+              <span class="viewer-title">Ball_Platform_Tight_Screen_300mm.stl</span>
+              <div class="btn-row">
+                <button class="btn btn-secondary btn-sm active-mode" data-mat="pla" type="button">White PLA</button>
+                <button class="btn btn-secondary btn-sm" data-mat="gold" type="button">Gold</button>
+                <button class="btn btn-secondary btn-sm" data-mat="cad" type="button">CAD Blue</button>
+                <button class="btn btn-secondary btn-sm" data-mat="wire" type="button">Wireframe</button>
+                <button class="btn btn-secondary btn-sm" id="stlAutoRotate" type="button">Pause Spin</button>
+                <button class="btn btn-secondary btn-sm" id="stlReset" type="button">Reset</button>
+                <a class="btn btn-primary btn-sm" href="assets/Ball_Platform_Tight_Screen_300mm.stl" download>Download STL</a>
+              </div>
+            </div>
+            <div class="viewer-canvas-box">
+              <div id="stlCanvasHost"></div>
+              <div class="viewer-overlay" id="stlOverlay">
+                <div class="spinner"></div>
+                <span>Loading 3D STL mesh (4.5 MB)… Drag to orbit, scroll to zoom.</span>
+              </div>
+            </div>
+            <div class="stl-bottom-bar">
+              <div class="clip-control">
+                <span>Cross-Section Slicer:</span>
+                <input id="stlClipSlider" type="range" min="0" max="100" value="100" />
+                <output id="stlClipOut" style="font-family:var(--font-mono);color:var(--gold-bright);">100%</output>
+              </div>
+              <span>Drag to orbit • Scroll to zoom • Right-drag to pan</span>
+            </div>
+          </div>
+
+          <div class="card card-gold reveal reveal-delay-1">
+            <h3>Mechanical Architecture</h3>
+            <p>
+              The linkage decouples pitch and roll around a single central pivot so each servo cleanly
+              actuates one touchscreen axis without twisting the plate.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <span class="bullet-dot"></span>
+                <span><strong>Tight-Fit 300 mm Tray:</strong> Holds the 4-wire resistive screen flush with raised walls to contain the ball during disturbances and an integrated side pocket for the FPC breakout PCB.</span>
+              </li>
+              <li>
+                <span class="bullet-dot"></span>
+                <span><strong>Central 2-DOF Universal Gimbal:</strong> Cross-pin block supports the full tray weight while allowing smooth, low-friction tilting along both X and Y axes.</span>
+              </li>
+              <li>
+                <span class="bullet-dot"></span>
+                <span><strong>Orthogonal Servo Mounts:</strong> Two rigid gusseted 3D-printed towers hold the MG996R 20 kg servos at 90°, transferring torque via vertical pushrods to under-plate clevises.</span>
+              </li>
+              <li>
+                <span class="bullet-dot"></span>
+                <span><strong>Firmware Offset Calibration:</strong> Horn mounting tolerances and asymmetric linkage ratios are handled cleanly via <code>levelUs = {1395, 1565}</code> and <code>maxTiltUs = {90, 60}</code>.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom PCB & Power System -->
+    <section id="pcb">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Electronics &amp; Power Distribution</div>
+          <h2>Custom KiCad PCB (<code>Servo-Carrier</code> Rev. F)</h2>
+          <p>
+            High-torque MG996R servos draw sharp current spikes that brown out microcontrollers on a
+            breadboard. We designed a 2-layer PCB in KiCad that takes 5 V from a USB power bank and
+            cleanly distributes parallel 5 V rails to both servos and the QT Py CH552.
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="viewer-frame reveal">
+            <div class="viewer-toolbar">
+              <span class="viewer-title">Servo-Carrier Rev. F — 42.55 × 32.55 mm (Live Gerber Render)</span>
+              <a class="btn btn-primary btn-sm" href="assets/Servo-Carrier-gerbers.zip" download>Download Gerbers</a>
+            </div>
+            <canvas id="pcbCanvas" width="760" height="520"></canvas>
+            <div class="layer-toggles">
+              <label><input type="checkbox" id="chkFCu" checked /> Top Copper (F.Cu)</label>
+              <label><input type="checkbox" id="chkBCu" checked /> Bottom Copper (B.Cu)</label>
+              <label><input type="checkbox" id="chkSilk" checked /> Silkscreen</label>
+              <label><input type="checkbox" id="chkDrill" checked /> Drill Holes</label>
+              <label><input type="checkbox" id="chkPower" checked /> Animate 5V Power Flow</label>
+            </div>
+          </div>
+
+          <div class="card reveal reveal-delay-1">
+            <h3>Power &amp; Board Specifications</h3>
+            <p>
+              A single <strong>5 V USB power bank</strong> connects into the board's USB-C power input,
+              splitting into dedicated high-current 5 V traces for the MG996R servos and a clean 5 V
+              supply to the QT Py CH552 (regulated onboard to 3.3 V for the MCU and touchscreen).
+            </p>
+            <div class="table-wrap" style="margin-top:14px;">
+              <table>
+                <thead>
+                  <tr><th>Parameter</th><th>Specification</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Board Name / Rev</td><td><code>Servo-Carrier</code> — Revision F</td></tr>
+                  <tr><td>EDA Software</td><td>KiCad 10.0.7</td></tr>
+                  <tr><td>Dimensions</td><td>42.55 mm × 32.55 mm</td></tr>
+                  <tr><td>Stackup</td><td>2-Layer FR4, 1.6 mm thick, 1 oz Cu</td></tr>
+                  <tr><td>Power Input</td><td>5 V Power Bank → parallel 5 V distribution</td></tr>
+                  <tr><td>Min Trace / Clearance</td><td>0.21 mm trace / 0.20 mm clearance</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 4-Wire Resistive Touchscreen Voltage-Gradient Simulator -->
+        <div class="card card-gold reveal" style="margin-bottom:24px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; margin-bottom:16px;">
+            <div>
+              <span class="app-tag">Interactive Sensor Physics Lab</span>
+              <h3>4-Wire Resistive Touchscreen Multiplexing Simulator</h3>
+              <p style="margin:4px 0 0;">
+                Drag the ball across the sheet and step through the 3 CH552 measurement phases to see the
+                live <strong>3.3 V → 0 V</strong> voltage gradient, pin states (<code>HIGH</code> / <code>LOW</code> / <code>ADC</code> / <code>HI-Z</code>), and 8-bit ADC output.
+              </p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-secondary btn-sm active-mode" data-tphase="auto" type="button">Auto-Cycle</button>
+              <button class="btn btn-secondary btn-sm" data-tphase="x" type="button">1. Read X</button>
+              <button class="btn btn-secondary btn-sm" data-tphase="y" type="button">2. Read Y</button>
+              <button class="btn btn-secondary btn-sm" data-tphase="z" type="button">3. Read Contact</button>
+              <button class="btn btn-secondary btn-sm" id="btnLiftBall" type="button">Lift Ball</button>
+            </div>
+          </div>
+          <div class="touch-sim-grid">
+            <canvas id="touchSimCanvas" width="620" height="300"></canvas>
+            <div class="touch-readout">
+              <div class="tele-item">
+                <div class="tele-k">Active CH552 Phase</div>
+                <div class="tele-v gold" id="tsPhaseLabel">Phase 1 — Read X</div>
+              </div>
+              <div class="tele-item">
+                <div class="tele-k">Code Executed</div>
+                <div class="tele-v" style="font-size:0.78rem;" id="tsCodeLine">driveScreen(X_PLUS, X_MINUS); x = readADC(Y_PLUS);</div>
+              </div>
+              <div class="telemetry-grid">
+                <div class="tele-item"><div class="tele-k">X (AIN1)</div><div class="tele-v" id="tsX">126</div></div>
+                <div class="tele-item"><div class="tele-k">Y (AIN3)</div><div class="tele-v" id="tsY">102</div></div>
+                <div class="tele-item"><div class="tele-k">Z1 / Z2</div><div class="tele-v" id="tsZ">92 / 140</div></div>
+                <div class="tele-item"><div class="tele-k">Contact</div><div class="tele-v gold" id="tsContact">207 (Valid)</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <h3>QT Py CH552 Hardware Pinout</h3>
+          <div class="table-wrap" style="margin-top:12px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Signal</th>
+                  <th>Touchscreen / Actuator</th>
+                  <th>QT Py Pad</th>
+                  <th>CH552 Port &amp; ADC</th>
+                  <th>Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>X_MINUS</code></td><td>FPC1 (Green)</td><td>A2</td><td><code>P1.5</code> / <code>AIN2</code></td><td>X-layer low electrode / contact drive</td></tr>
+                <tr><td><code>Y_MINUS</code></td><td>FPC2 (Grey)</td><td>A0</td><td><code>P1.1</code> / <code>AIN0</code></td><td>Y-layer low electrode / Z1 contact sense</td></tr>
+                <tr><td><code>X_PLUS</code></td><td>FPC3 (Purple)</td><td>A3</td><td><code>P3.2</code> / <code>AIN3</code></td><td>X-layer high electrode / Y &amp; Z2 sense</td></tr>
+                <tr><td><code>Y_PLUS</code></td><td>FPC4 (Black)</td><td>A1</td><td><code>P1.4</code> / <code>AIN1</code></td><td>Y-layer high electrode / X sense</td></tr>
+                <tr><td><code>servoPin[0]</code></td><td>Left Servo (MG996R — X axis)</td><td>TX</td><td><code>P3.1</code></td><td>50 Hz PWM (Level: 1395 µs, ±90 µs)</td></tr>
+                <tr><td><code>servoPin[1]</code></td><td>Bottom Servo (MG996R — Y axis)</td><td>RX</td><td><code>P3.0</code></td><td>50 Hz PWM (Level: 1565 µs, ±60 µs)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Control System & Code -->
+    <section id="control">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Embedded Firmware &amp; Control Theory</div>
+          <h2>50 Hz Fixed-Point PD Control Loop</h2>
+          <p>
+            A ball rolling on a plate is a classic <strong>double-integrator plant</strong>. Our controller
+            runs pure fixed-point integer math (<code>SCALE = 16</code>) tailored for the 8-bit CH552,
+            combining EMA low-pass filtering, derivative-on-measurement, and a smooth center deadband.
+          </p>
+        </div>
+
+        <!-- Animated SVG Closed-Loop Block Diagram -->
+        <div class="diagram-box reveal" aria-label="Animated closed-loop PD control block diagram">
+          <svg viewBox="0 0 980 232" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f7d782" />
+              </marker>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <rect x="16" y="42" width="120" height="58" rx="10" fill="#131c2c" stroke="#d9ae4c" stroke-opacity="0.6" />
+            <text x="76" y="67" text-anchor="middle" fill="#f7d782" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">Setpoint</text>
+            <text x="76" y="86" text-anchor="middle" fill="#9aa8bf" font-family="JetBrains Mono, monospace" font-size="11">X=126, Y=102</text>
+
+            <circle cx="192" cy="71" r="18" fill="#131c2c" stroke="#f7d782" stroke-width="1.5" />
+            <text x="192" y="76" text-anchor="middle" fill="#f7d782" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">Σ</text>
+            <text x="168" y="60" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="12">+</text>
+            <text x="200" y="103" fill="#f87171" font-family="JetBrains Mono, monospace" font-size="13">−</text>
+
+            <rect x="245" y="34" width="180" height="74" rx="10" fill="#131c2c" stroke="#d9ae4c" stroke-opacity="0.7" />
+            <text x="335" y="59" text-anchor="middle" fill="#f7d782" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">Deadband &amp; PD Law</text>
+            <text x="335" y="79" text-anchor="middle" fill="#eef2f7" font-family="JetBrains Mono, monospace" font-size="11">(Kp·e − Kd·v) / 16</text>
+            <text x="335" y="96" text-anchor="middle" fill="#9aa8bf" font-family="Inter, sans-serif" font-size="10">±5 count deadband • active D</text>
+
+            <rect x="462" y="34" width="165" height="74" rx="10" fill="#131c2c" stroke="#38bdf8" stroke-opacity="0.55" />
+            <text x="544" y="59" text-anchor="middle" fill="#eef2f7" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">Clamp &amp; Rate Limit</text>
+            <text x="544" y="79" text-anchor="middle" fill="#9aa8bf" font-family="JetBrains Mono, monospace" font-size="11">±90/60 µs • ±15 µs/20ms</text>
+            <text x="544" y="96" text-anchor="middle" fill="#9aa8bf" font-family="Inter, sans-serif" font-size="10">levelUs − PD output</text>
+
+            <rect x="664" y="34" width="170" height="74" rx="10" fill="#131c2c" stroke="#d9ae4c" stroke-opacity="0.7" />
+            <text x="749" y="59" text-anchor="middle" fill="#f7d782" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">Servos &amp; Plate</text>
+            <text x="749" y="79" text-anchor="middle" fill="#9aa8bf" font-family="JetBrains Mono, monospace" font-size="11">2× MG996R + Gimbal</text>
+            <text x="749" y="96" text-anchor="middle" fill="#9aa8bf" font-family="Inter, sans-serif" font-size="10">Double integrator plant</text>
+
+            <rect x="866" y="42" width="98" height="58" rx="10" fill="#131c2c" stroke="#34d399" stroke-opacity="0.6" />
+            <text x="915" y="67" text-anchor="middle" fill="#34d399" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">Ball (x, y)</text>
+            <text x="915" y="86" text-anchor="middle" fill="#9aa8bf" font-family="JetBrains Mono, monospace" font-size="11">Balanced</text>
+
+            <rect x="430" y="154" width="290" height="58" rx="10" fill="#131c2c" stroke="#38bdf8" stroke-opacity="0.55" />
+            <text x="575" y="179" text-anchor="middle" fill="#38bdf8" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">4-Wire Resistive Screen + EMA Filter</text>
+            <text x="575" y="198" text-anchor="middle" fill="#9aa8bf" font-family="JetBrains Mono, monospace" font-size="11">8-bit ADC (discard 1st, avg 2) → pos &amp; vel</text>
+
+            <!-- Animated flow lines -->
+            <line class="flow-line" x1="136" y1="71" x2="172" y2="71" stroke="#f7d782" stroke-width="2.2" marker-end="url(#arrow)" />
+            <line class="flow-line" x1="210" y1="71" x2="243" y2="71" stroke="#f7d782" stroke-width="2.2" marker-end="url(#arrow)" />
+            <line class="flow-line" x1="425" y1="71" x2="460" y2="71" stroke="#f7d782" stroke-width="2.2" marker-end="url(#arrow)" />
+            <line class="flow-line" x1="627" y1="71" x2="662" y2="71" stroke="#f7d782" stroke-width="2.2" marker-end="url(#arrow)" />
+            <line class="flow-line" x1="834" y1="71" x2="864" y2="71" stroke="#f7d782" stroke-width="2.2" marker-end="url(#arrow)" />
+
+            <path class="flow-line" d="M 915 100 L 915 183 L 722 183" fill="none" stroke="#d9ae4c" stroke-width="2.2" marker-end="url(#arrow)" />
+            <path class="flow-line" d="M 430 183 L 192 183 L 192 91" fill="none" stroke="#d9ae4c" stroke-width="2.2" marker-end="url(#arrow)" />
+            <path class="flow-line" d="M 430 172 L 335 172 L 335 110" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+            <text x="342" y="146" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11">velocity (v)</text>
+          </svg>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:24px;">
+          <div class="card reveal">
+            <h3>Fixed-Point Precision</h3>
+            <p>
+              Multiplying raw 8-bit ADC values by <code>SCALE = 16</code> provides 1/16-count fractional
+              resolution using 32-bit <code>long</code> math — avoiding slow software floating-point libraries
+              that bloat the CH552's 16 KB flash.
+            </p>
+          </div>
+          <div class="card reveal reveal-delay-1">
+            <h3>Noise-Free Derivative</h3>
+            <p>
+              Both position and velocity pass through a 50/50 Exponential Moving Average filter
+              (<code>(old + new) / 2</code>), while discarding the first multiplexed ADC read eliminates
+              inter-channel crosstalk before differentiating.
+            </p>
+          </div>
+          <div class="card reveal reveal-delay-2">
+            <h3>Safe Handling &amp; Deadband</h3>
+            <p>
+              Inside ±5 ADC counts, <code>P</code> turns off while <code>D</code> keeps braking any remaining
+              momentum. Lifting the ball eases the plate smoothly to <code>levelUs</code>, and placing it back
+              resets velocity to prevent kick.
+            </p>
+          </div>
+        </div>
+
+        <div class="code-card reveal">
+          <div class="code-header">
+            <div class="code-tabs">
+              <button class="tab-btn active" data-tab="arduino" type="button">Arduino / CH55xduino (PD)</button>
+              <button class="tab-btn" data-tab="keil" type="button">Keil C51 Bare-Metal (uVision 5)</button>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="copyCodeBtn" type="button">Copy Code</button>
+          </div>
+
+          <div class="code-panel active" id="panel-arduino">
+<pre class="code-pre"><code id="code-arduino">#include &lt;Arduino.h&gt;
+#include &lt;Servo.h&gt;
+
+// Resistive touchscreen pins (QT Py CH552)
+#define X_MINUS 15  // FPC1 - Green  -&gt; A2 (P1.5)
+#define Y_MINUS 11  // FPC2 - Grey   -&gt; A0 (P1.1)
+#define X_PLUS  32  // FPC3 - Purple -&gt; A3 (P3.2)
+#define Y_PLUS  14  // FPC4 - Black  -&gt; A1 (P1.4)
+
+#define X_AXIS 0
+#define Y_AXIS 1
+
+// Control constants
+#define LOOP_MS     20UL         // 50 Hz control loop (matches servo rate)
+#define MAX_STEP_US 15           // Max servo step per loop (smooth motion)
+#define SCALE       16           // Fixed-point scaling (1/16 ADC count)
+#define DEADBAND    (5 * SCALE)  // +/- 5 ADC counts center zone
+
+// Per-axis tuning: {X_AXIS (left servo, TX/31), Y_AXIS (bottom servo, RX/30)}
+static const uint8_t servoPin[2]  = {31, 30};
+static const int     levelUs[2]   = {1395, 1565};  // Flat/level pulse (us)
+static const int     setpoint[2]  = {126, 102};    // Target center (0-255)
+static const int     kp[2]        = {2, 2};        // Proportional gains
+static const int     kd[2]        = {36, 26};      // Derivative gains
+static const int     maxTiltUs[2] = {90, 60};      // Max tilt offset (us)
+
+// Runtime state
+static int      servoUs[2]  = {1395, 1565};
+static int      targetUs[2] = {1395, 1565};
+static int      position[2], velocity[2];
+static uint32_t lastLoopMs;
+static uint8_t  ballOnPlate = 0;
+
+static void releaseScreen(void)
+{
+    pinMode(X_MINUS, INPUT);
+    pinMode(Y_MINUS, INPUT);
+    pinMode(X_PLUS,  INPUT);
+    pinMode(Y_PLUS,  INPUT);
+}
+
+static void driveScreen(uint8_t highPin, uint8_t lowPin)
+{
+    releaseScreen();
+    digitalWrite(highPin, HIGH);
+    digitalWrite(lowPin, LOW);
+    pinMode(highPin, OUTPUT);
+    pinMode(lowPin, OUTPUT);
+    delayMicroseconds(200);
+}
+
+static int readADC(uint8_t pin)
+{
+    int first, second;
+
+    analogRead(pin);  // Discard 1st sample after switching ADC channel
+    first  = analogRead(pin);
+    second = analogRead(pin);
+    return (first + second) / 2;
+}
+
+static int computePD(uint8_t axis, int rawPos)
+{
+    int oldPos = position[axis];
+    int newPos = (oldPos + rawPos * SCALE) / 2;
+    int speed  = newPos - oldPos;
+    int error;
+    long pTerm, dTerm, output;
+
+    // 1. Low-pass filter position and velocity to reduce ADC noise
+    position[axis] = newPos;
+    velocity[axis] = (velocity[axis] + speed) / 2;
+
+    // 2. Compute error with deadband around setpoint
+    error = setpoint[axis] * SCALE - position[axis];
+    if (error &gt; DEADBAND)       error -= DEADBAND;
+    else if (error &lt; -DEADBAND) error += DEADBAND;
+    else                        error = 0;
+
+    // 3. PD control law
+    pTerm  = (long)kp[axis] * error;
+    dTerm  = (long)kd[axis] * velocity[axis];
+    output = (pTerm - dTerm) / SCALE;
+
+    // 4. Clamp to safe servo tilt limits
+    return (int)constrain(output, -maxTiltUs[axis], maxTiltUs[axis]);
+}
+
+void setup(void)
+{
+    uint8_t axis;
+
+    releaseScreen();
+    Servo_init();
+    for (axis = 0; axis &lt; 2; axis++) {
+        pinMode(servoPin[axis], OUTPUT);
+        Servo_attach(servoPin[axis]);
+        Servo_writeMicroseconds(servoPin[axis], levelUs[axis]);
+    }
+}
+
+void loop(void)
+{
+    uint32_t now = millis();
+    int x, y, z1, z2, contact;
+    uint8_t axis, valid;
+
+    // 1. Run every 20 ms (50 Hz)
+    if (now - lastLoopMs &lt; LOOP_MS) {
+        return;
+    }
+    lastLoopMs = now;
+
+    // 2. Read ball X, Y, and touch contact from resistive screen
+    driveScreen(X_PLUS,  X_MINUS); x  = readADC(Y_PLUS);
+    driveScreen(Y_PLUS,  Y_MINUS); y  = readADC(X_PLUS);
+    driveScreen(X_MINUS, Y_PLUS);  z1 = readADC(Y_MINUS); z2 = readADC(X_PLUS);
+    releaseScreen();
+
+    contact = constrain(255 - (z2 - z1), 0, 255);
+    valid = (contact &gt; 0 &amp;&amp; x &gt; 0 &amp;&amp; x &lt; 255 &amp;&amp; y &gt; 0 &amp;&amp; y &lt; 255);
+
+    // 3. Compute target servo angles (or return to level if ball is removed)
+    if (valid) {
+        if (!ballOnPlate) {
+            position[X_AXIS] = x * SCALE;
+            position[Y_AXIS] = y * SCALE;
+            velocity[X_AXIS] = 0;
+            velocity[Y_AXIS] = 0;
+            ballOnPlate = 1;
+        }
+        targetUs[X_AXIS] = levelUs[X_AXIS] - computePD(X_AXIS, x);
+        targetUs[Y_AXIS] = levelUs[Y_AXIS] - computePD(Y_AXIS, y);
+    } else {
+        ballOnPlate = 0;
+        targetUs[X_AXIS] = levelUs[X_AXIS];
+        targetUs[Y_AXIS] = levelUs[Y_AXIS];
+    }
+
+    // 4. Move servos smoothly toward target angles
+    for (axis = 0; axis &lt; 2; axis++) {
+        servoUs[axis] += constrain(targetUs[axis] - servoUs[axis], -MAX_STEP_US, MAX_STEP_US);
+        Servo_writeMicroseconds(servoPin[axis], servoUs[axis]);
+    }
+}</code></pre>
+          </div>
+
+          <div class="code-panel" id="panel-keil">
+<pre class="code-pre"><code id="code-keil">/* CH552 QT Py Ball Balancer — Bare-Metal Keil C51 (uVision 5) */
+/* 12 MHz internal clock (3.3V safe), Timer 0 = 200us delay, Timer 1 = 50Hz servo PWM + loop tick */
+
+sfr ADC_CTRL  = 0x80; sbit ADC_CH0 = ADC_CTRL^0; sbit ADC_CH1 = ADC_CTRL^1;
+                      sbit ADC_START = ADC_CTRL^4; sbit ADC_IF = ADC_CTRL^5;
+sfr TCON      = 0x88; sbit TR0 = TCON^4; sbit TF0 = TCON^5;
+                      sbit TR1 = TCON^6; sbit TF1 = TCON^7;
+sfr TMOD      = 0x89; sfr TL0 = 0x8A; sfr TL1 = 0x8B; sfr TH0 = 0x8C; sfr TH1 = 0x8D;
+sfr P1        = 0x90; sbit P1_1 = P1^1; sbit P1_4 = P1^4; sbit P1_5 = P1^5;
+sfr P1_MOD_OC = 0x92; sfr P1_DIR_PU = 0x93;
+sfr P3_MOD_OC = 0x96; sfr P3_DIR_PU = 0x97;
+sfr ADC_CFG   = 0x9A; sfr ADC_DATA  = 0x9F; sfr SAFE_MOD = 0xA1;
+sfr IE        = 0xA8; sbit ET1 = IE^3; sbit EA = IE^7;
+sfr P3        = 0xB0; sbit BOTTOM_PIN = P3^0; sbit LEFT_PIN = P3^1; sbit P3_2 = P3^2;
+sfr CLOCK_CFG = 0xB9; sfr T2MOD = 0xC9;
+
+#define Y_MINUS 0  /* P1.1 / AIN0 */
+#define Y_PLUS  1  /* P1.4 / AIN1 */
+#define X_MINUS 2  /* P1.5 / AIN2 */
+#define X_PLUS  3  /* P3.2 / AIN3 */
+
+#define SCALE       16
+#define DEADBAND    (5 * SCALE)
+#define MAX_STEP_US 15
+
+static const int levelUs[2]   = {1395, 1565};
+static const int setpoint[2]  = {126, 102};
+static const int kp[2]        = {2, 2};
+static const int kd[2]        = {36, 26};
+static const int maxTiltUs[2] = {90, 60};
+
+static int servoUs[2] = {1395, 1565}, targetUs[2] = {1395, 1565};
+static int position[2], velocity[2];
+static unsigned char ballOnPlate = 0, servoState = 0;
+static volatile unsigned int pwmL = 1395, pwmB = 1565;
+static unsigned int curL = 1395, curB = 1565;
+static volatile bit frameReady = 0;
+
+static long clamp(long v, long lo, long hi) { return v &lt; lo ? lo : (v &gt; hi ? hi : v); }
+
+static void delay200us(void)
+{
+    TR0 = 0; TF0 = 0; TH0 = 0xFF; TL0 = 0x38;
+    TR0 = 1; while (!TF0); TR0 = 0;
+}
+
+static void releaseScreen(void)
+{
+    P1_MOD_OC &amp;= ~0x32; P1_DIR_PU &amp;= ~0x32;
+    P3_MOD_OC &amp;= ~0x04; P3_DIR_PU &amp;= ~0x04;
+}
+
+static void setOut(unsigned char p, bit v)
+{
+    if (p == Y_MINUS) { P1_1 = v; P1_DIR_PU |= 0x02; }
+    if (p == Y_PLUS)  { P1_4 = v; P1_DIR_PU |= 0x10; }
+    if (p == X_MINUS) { P1_5 = v; P1_DIR_PU |= 0x20; }
+    if (p == X_PLUS)  { P3_2 = v; P3_DIR_PU |= 0x04; }
+}
+
+static void driveScreen(unsigned char hi, unsigned char lo)
+{
+    releaseScreen(); setOut(hi, 1); setOut(lo, 0); delay200us();
+}
+
+static unsigned char adcOne(unsigned char ch)
+{
+    ADC_CH0 = ch &amp; 1; ADC_CH1 = (ch &gt;&gt; 1) &amp; 1;
+    ADC_IF = 0; ADC_START = 1; while (ADC_START);
+    return ADC_DATA;
+}
+
+static int readADC(unsigned char ch)
+{
+    int a, b;
+    adcOne(ch); a = adcOne(ch); b = adcOne(ch);
+    return (a + b) / 2;
+}
+
+static int computePD(unsigned char axis, int rawPos)
+{
+    int oldPos = position[axis], newPos = (oldPos + rawPos * SCALE) / 2;
+    int speed = newPos - oldPos, error;
+    long output;
+
+    position[axis] = newPos;
+    velocity[axis] = (velocity[axis] + speed) / 2;
+
+    error = setpoint[axis] * SCALE - position[axis];
+    if (error &gt; DEADBAND)       error -= DEADBAND;
+    else if (error &lt; -DEADBAND) error += DEADBAND;
+    else                        error = 0;
+
+    output = ((long)kp[axis] * error - (long)kd[axis] * velocity[axis]) / SCALE;
+    return (int)clamp(output, -maxTiltUs[axis], maxTiltUs[axis]);
+}
+
+void timer1_isr(void) interrupt 3
+{
+    unsigned int t;
+    TR1 = 0;
+    if (servoState == 0) {
+        curL = pwmL; curB = pwmB; LEFT_PIN = 1; t = curL; servoState = 1;
+    } else if (servoState == 1) {
+        LEFT_PIN = 0; BOTTOM_PIN = 1; t = curB; servoState = 2;
+    } else {
+        BOTTOM_PIN = 0; t = 20000U - curL - curB; servoState = 0; frameReady = 1;
+    }
+    t = 0U - t; TH1 = t &gt;&gt; 8; TL1 = t &amp; 0xFF; TR1 = 1;
+}
+
+void main(void)
+{
+    int x, y, z1, z2, contact;
+    unsigned char i;
+
+    SAFE_MOD = 0x55; SAFE_MOD = 0xAA;
+    CLOCK_CFG = (CLOCK_CFG &amp; ~0x07) | 0x04;  /* 12 MHz */
+    SAFE_MOD = 0x00;
+
+    releaseScreen();
+    BOTTOM_PIN = 0; LEFT_PIN = 0;
+    P3_MOD_OC &amp;= ~0x03; P3_DIR_PU |= 0x03;
+    ADC_CFG = 0x08;
+    T2MOD &amp;= ~0xF0; TMOD = 0x11;
+    TH1 = 0xFF; TL1 = 0xF0; ET1 = 1; TR1 = 1; EA = 1;
+
+    while (1) {
+        while (!frameReady);
+        frameReady = 0;
+
+        driveScreen(X_PLUS,  X_MINUS); x  = readADC(Y_PLUS);
+        driveScreen(Y_PLUS,  Y_MINUS); y  = readADC(X_PLUS);
+        driveScreen(X_MINUS, Y_PLUS);  z1 = readADC(Y_MINUS); z2 = readADC(X_PLUS);
+        releaseScreen();
+
+        contact = (int)clamp(255 - (z2 - z1), 0, 255);
+        if (contact &gt; 0 &amp;&amp; x &gt; 0 &amp;&amp; x &lt; 255 &amp;&amp; y &gt; 0 &amp;&amp; y &lt; 255) {
+            if (!ballOnPlate) {
+                position[0] = x * SCALE; position[1] = y * SCALE;
+                velocity[0] = velocity[1] = 0;
+                ballOnPlate = 1;
+            }
+            targetUs[0] = levelUs[0] - computePD(0, x);
+            targetUs[1] = levelUs[1] - computePD(1, y);
+        } else {
+            ballOnPlate = 0;
+            targetUs[0] = levelUs[0]; targetUs[1] = levelUs[1];
+        }
+
+        for (i = 0; i &lt; 2; i++)
+            servoUs[i] += (int)clamp(targetUs[i] - servoUs[i], -MAX_STEP_US, MAX_STEP_US);
+
+        ET1 = 0; pwmL = servoUs[0]; pwmB = servoUs[1]; ET1 = 1;
+    }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future Work & Real-World Applications -->
+    <section id="future">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Next Iterations &amp; Impact</div>
+          <h2>Future Work &amp; Practical Applications</h2>
+          <p>
+            Extending Golden Ball from a static tabletop balancer into an IMU-stabilized platform capable
+            of operating on tilted, vibrating, or moving surfaces.
+          </p>
+        </div>
+
+        <div class="card card-gold reveal" style="margin-bottom:24px;">
+          <span class="app-tag">Primary Roadmap Upgrade • Try it in Gyro Ship-Deck Mode Above!</span>
+          <h3>Gyroscope &amp; IMU Integration — Balancing on Any Tilted Surface</h3>
+          <p>
+            Currently, the controller assumes the base sits on a fixed, flat table using static neutral
+            offsets (<code>levelUs = {1395, 1565}</code>). Mounting a 6-axis IMU/gyroscope (such as an
+            <strong>MPU-6050</strong> or <strong>BMI160</strong> via the QT Py's STEMMA QT I²C port)
+            continuously tracks true pitch and roll relative to gravity using sensor fusion.
+          </p>
+          <p>
+            This enables a <strong>cascaded control loop</strong>: a fast inner attitude loop counter-tilts
+            the gimbal against base slopes, ocean swell, or hand movement, while the outer PD loop holds the
+            Golden Ball at center — allowing full operation on ramps, vehicles, or handheld rigs.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <span class="app-tag">Marine &amp; Transport</span>
+            <h3>Self-Leveling Cargo &amp; Medical Trays</h3>
+            <p>
+              Active 2-DOF gimbaled platforms stabilize sensitive medical instruments, ambulance stretchers,
+              and delicate equipment on ships and off-road vehicles against pitch and roll disturbances.
+            </p>
+          </div>
+          <div class="card reveal reveal-delay-1">
+            <span class="app-tag">Optics &amp; Aerospace</span>
+            <h3>Camera, Radar &amp; Laser Stabilization</h3>
+            <p>
+              The same closed-loop 2-axis actuation and IMU fusion principles power drone camera gimbals,
+              satellite tracking dishes, and vibration-isolated optical alignment tables.
+            </p>
+          </div>
+          <div class="card reveal reveal-delay-2">
+            <span class="app-tag">Robotics &amp; Research</span>
+            <h3>Control Systems Testbed</h3>
+            <p>
+              As an inherently unstable double-integrator plant, the platform serves as a compact, low-cost
+              benchmark for comparing PD, PID, LQR, fuzzy logic, and trajectory tracking algorithms.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Project Team &amp; Supervision</div>
+          <h2>EE390 — KFUPM</h2>
+          <p>
+            Developed for <strong>EE390</strong> at <strong>King Fahd University of Petroleum &amp; Minerals</strong>
+            under the supervision of <strong>Dr. Ali Abeladi</strong>.
+          </p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="card team-card reveal">
+            <div class="avatar">AS</div>
+            <div>
+              <div class="team-name">Abdullah Siddiqui</div>
+              <div class="team-role">EE390 Project Team • KFUPM</div>
+            </div>
+          </div>
+          <div class="card team-card reveal reveal-delay-1">
+            <div class="avatar">AS</div>
+            <div>
+              <div class="team-name">Abdulrahman Siddiqui</div>
+              <div class="team-role">EE390 Project Team • KFUPM</div>
+            </div>
+          </div>
+          <div class="card team-card reveal reveal-delay-2">
+            <div class="avatar">MT</div>
+            <div>
+              <div class="team-name">Moneer Toha</div>
+              <div class="team-role">EE390 Project Team • KFUPM</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+          <div>
+            <div class="team-role" style="text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); font-family:var(--font-mono); font-size:0.75rem;">Course Instructor</div>
+            <div class="team-name" style="font-size:1.15rem; margin-top:2px;">Dr. Ali Abeladi</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="team-name" style="font-size:1rem;">King Fahd University of Petroleum &amp; Minerals</div>
+            <div class="team-role">EE390 • Golden Ball — 2-DOF Ball Balancing System</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>Golden Ball</strong> — EE390 Ball Balancing System • KFUPM</span>
+      <span>Built with CH552 QT Py, KiCad Rev. F PCB, 3D-Printed Gimbal &amp; 50 Hz PD Control</span>
+    </div>
+  </footer>
+
+  <!-- Full-size Hardware Photo Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Hardware photo preview">
+    <button class="btn btn-secondary btn-sm lightbox-close" id="lightboxClose" type="button">Close ✕</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script type="module" src="sim-3d.js"></script>
+  <script type="module" src="stl-viewer.js"></script>
+</body>
+</html>
