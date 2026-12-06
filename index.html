@@ -986,8 +986,9 @@ void main(void)
           <div class="section-kicker">Tests &amp; Results</div>
           <h2>Testing &amp; Problems We Fixed</h2>
           <p>
-            We tested each part on its own first (touchscreen, servos, power) before running the full
-            closed-loop balance test on the bench.
+            We tested each part on its own first (touchscreen, servos, power), then ran repeated bench
+            trials to tune and find the optimal <code>Kp</code> and <code>Kd</code> gains before the final
+            balance test.
           </p>
         </div>
 
@@ -1020,6 +1021,12 @@ void main(void)
                   <td><strong>Servo PWM &amp; Leveling</strong></td>
                   <td>Tuned flat pulse widths and checked the 20 ms PWM signal on the lab oscilloscope.</td>
                   <td>Plate sits flat at <code>1395 µs</code> (X) and <code>1565 µs</code> (Y), staying inside <code>±90 / ±60 µs</code> tilt limits.</td>
+                  <td><code style="color:#34d399;">PASS</code></td>
+                </tr>
+                <tr>
+                  <td><strong>PD Gain Tuning (<code>Kp</code> &amp; <code>Kd</code>)</strong></td>
+                  <td>Tested different <code>Kp</code> and <code>Kd</code> combinations on both axes by dropping and nudging the ball until overshoot and oscillation settled down.</td>
+                  <td>Found optimal values at <code>Kp = 2</code>, <code>Kd = 36</code> (X) and <code>Kd = 26</code> (Y) — fast response with strong braking and no endless back-and-forth swing.</td>
                   <td><code style="color:#34d399;">PASS</code></td>
                 </tr>
                 <tr>
