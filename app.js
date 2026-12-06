@@ -94,28 +94,28 @@
   /* 5. Interactive Exploded CAD Hotspots */
   const hotspotsData = [
     {
-      title: '1. 300 mm Tight-Fit Touchscreen Tray',
-      desc: 'Custom 3D-printed cradle housing the 4-wire resistive glass sheet with raised safety walls.',
+      title: '1. 300 mm Touchscreen Tray',
+      desc: '3D-printed holder for the resistive screen with raised walls so the ball doesn\'t fall off.',
       tag: '8-bit X/Y + Z'
     },
     {
-      title: '2. 4-Wire FPC Breakout Pocket',
-      desc: 'Routes X+, X−, Y+, and Y− cleanly from the screen ribbon directly to CH552 analog pins A0–A3.',
+      title: '2. FPC Breakout Slot',
+      desc: 'Brings the 4 screen wires (X+, X−, Y+, Y−) straight out to analog pins A0–A3 on the QT Py.',
       tag: 'P1.1/1.4/1.5/3.2'
     },
     {
-      title: '3. Central 2-DOF Universal Gimbal',
-      desc: 'Cross-pin central joint carries the platform weight while decoupling pitch and roll axes.',
+      title: '3. Central 2-Axis Gimbal',
+      desc: 'Cross-pin joint in the middle holds the plate weight while letting it tilt freely in X and Y.',
       tag: '2-Axis Pivot'
     },
     {
-      title: '4. Vertical Pushrod Linkages',
-      desc: 'Transfers servo horn rotation smoothly to the under-plate clevises with minimal backlash.',
-      tag: 'Low Backlash'
+      title: '4. Vertical Pushrods',
+      desc: 'Connects each servo horn up to the tray so the servos can tilt the plate cleanly.',
+      tag: 'Direct Link'
     },
     {
-      title: '5. Orthogonal MG996R 20 kg Servos',
-      desc: 'High-torque metal-gear actuators driven at 50 Hz PWM on P3.1 (X) and P3.0 (Y) from 5V PCB rails.',
+      title: '5. MG996R 20 kg Servos',
+      desc: 'Two metal-gear servos mounted at 90 degrees, driven on P3.1 (X) and P3.0 (Y) from our 5V PCB.',
       tag: '2 × 20 kg·cm'
     }
   ];
