@@ -94,8 +94,8 @@
   /* 5. Interactive Exploded CAD Hotspots */
   const hotspotsData = [
     {
-      title: '1. 300 mm Touchscreen Tray',
-      desc: '3D-printed holder for the resistive screen with raised walls so the ball doesn\'t fall off.',
+      title: '1. 7-Inch Touchscreen Tray',
+      desc: '3D-printed holder for the 7-inch diagonal resistive screen with raised walls so the ball doesn\'t fall off.',
       tag: '8-bit X/Y + Z'
     },
     {

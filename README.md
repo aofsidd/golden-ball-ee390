@@ -1,18 +1,18 @@
 # Golden Ball — 2-DOF Ball Balancing System (EE390, KFUPM)
 
-Project showcase website for **Golden Ball**, a 2-DOF real-time ball balancing platform developed for **EE390** at **King Fahd University of Petroleum & Minerals (KFUPM)** under the supervision of **Dr. Ali Abeladi**.
+Project showcase website for **Golden Ball**, a 2-DOF real-time ball balancing platform developed for **EE390** at **King Fahd University of Petroleum & Minerals (KFUPM)** under the supervision of **Dr. Ali Albeladi**.
 
 ## Team
 - **Abdullah Siddiqui**
 - **Abdulrahman Siddiqui**
-- **Moneer Toha**
+- **Moneeruzzama Toha**
 
 ## Hardware Overview
 - **Microcontroller:** Adafruit QT Py CH552 (8-bit 8051 core)
-- **Sensor:** 300 mm 4-wire resistive touchscreen (read via 8-bit ADC on `P1.1`, `P1.4`, `P1.5`, `P3.2`)
+- **Sensor:** 7-inch diagonal 4-wire resistive touchscreen (read via 8-bit ADC on `P1.1`, `P1.4`, `P1.5`, `P3.2`)
 - **Actuators:** 2 × MG996R 20 kg servos (`P3.1` / X-axis, `P3.0` / Y-axis)
-- **Custom PCB:** 2-layer KiCad `Servo-Carrier` Rev. F (`42.55 × 32.55 mm`), 5 V power bank input distributed cleanly to both servos and the QT Py
-- **Mechanical:** Custom 3D-printed base, orthogonal servo mounts, central 2-DOF universal gimbal, pushrods, and tight-fit 300 mm screen tray
+- **Custom PCB:** Single-layer KiCad `Servo-Carrier` Rev. F (`42.50 × 32.50 mm`), 5 V power bank input distributed cleanly to both servos and the QT Py
+- **Mechanical:** Custom 3D-printed base, orthogonal servo mounts, central 2-DOF universal gimbal, pushrods, and tight-fit 7-inch screen tray
 
 ## Website Features
 - Interactive **50 Hz 2-DOF PD Ball-Balancer Simulator** with live `Kp`, `Kd`, and deadband sliders

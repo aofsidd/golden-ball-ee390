@@ -53,7 +53,7 @@
           <div class="reveal in-view">
             <div class="eyebrow">
               <span class="eyebrow-dot"></span>
-              KFUPM • EE390: Digital Systems Engineering (Term 261) • Dr. Ali Abeladi
+              KFUPM • EE390: Digital Systems Engineering (Term 261) • Dr. Ali Albeladi
             </div>
             <h1>
               <span class="gold-gradient">Golden Ball</span><br />
@@ -61,8 +61,8 @@
             </h1>
             <p class="hero-lead">
               Our EE390 project balances a steel ball on a tilting touchscreen in real time. It runs on an
-              <strong>Adafruit QT Py CH552</strong> with a <strong>300 mm resistive screen</strong>, two
-              <strong>20 kg MG996R servos</strong>, a <strong>custom KiCad PCB</strong>, and a
+              <strong>Adafruit QT Py CH552</strong> with a <strong>7-inch diagonal resistive screen</strong>, two
+              <strong>20 kg MG996R servos</strong>, a <strong>custom single-layer KiCad PCB</strong>, and a
               <strong>3D-printed gimbal</strong>.
             </p>
             <div class="hero-actions">
@@ -71,7 +71,7 @@
               <a class="btn btn-secondary" href="#hardware">Watch Real Demo</a>
             </div>
             <div class="hero-meta">
-              <span><strong>Team:</strong> Abdullah Siddiqui, Abdulrahman Siddiqui, Moneer Toha</span>
+              <span><strong>Team:</strong> Abdullah Siddiqui, Abdulrahman Siddiqui, Moneeruzzama Toha</span>
               <span><strong>Institution:</strong> King Fahd University of Petroleum &amp; Minerals</span>
             </div>
           </div>
@@ -88,8 +88,8 @@
               </div>
               <div class="hotspot-card" id="hotspotCard">
                 <div>
-                  <div class="hotspot-title" id="hsTitle">1. 300 mm Touchscreen Tray</div>
-                  <div class="hotspot-desc" id="hsDesc">3D-printed holder for the resistive screen with raised walls so the ball doesn't fall off.</div>
+                  <div class="hotspot-title" id="hsTitle">1. 7-Inch Touchscreen Tray</div>
+                  <div class="hotspot-desc" id="hsDesc">3D-printed holder for the 7-inch diagonal resistive screen with raised walls so the ball doesn't fall off.</div>
                 </div>
                 <span class="hotspot-badge" id="hsTag">Click pins 1–5</span>
               </div>
@@ -111,8 +111,8 @@
             <div class="spec-label">MG996R servos (P3.0 &amp; P3.1)</div>
           </div>
           <div class="spec-box reveal reveal-delay-2">
-            <div class="spec-val" data-count="300" data-suffix=" mm">300 mm</div>
-            <div class="spec-label">4-wire resistive touchscreen</div>
+            <div class="spec-val" data-count="7" data-suffix=" in">7 in</div>
+            <div class="spec-label">7-inch diagonal resistive screen</div>
           </div>
           <div class="spec-box reveal reveal-delay-3">
             <div class="spec-val">5 V PCB</div>
@@ -145,9 +145,9 @@
               (Adafruit QT Py).
             </p>
             <p>
-              A 300 mm 4-wire resistive touchscreen reads where the ball is using 4 analog pins. The CH552
-              runs a 50 Hz PD loop and sends PWM signals to two <strong>20 kg MG996R</strong> servos,
-              which tilt our 3D-printed gimbal to catch the ball and hold it in the middle.
+              A 7-inch diagonal 4-wire resistive touchscreen reads where the ball is using 4 analog pins.
+              The CH552 runs a 50 Hz PD loop and sends PWM signals to two <strong>20 kg MG996R</strong>
+              servos, which tilt our 3D-printed gimbal to catch the ball and hold it in the middle.
             </p>
           </div>
 
@@ -156,7 +156,7 @@
             <ul class="feature-list">
               <li>
                 <span class="bullet-dot"></span>
-                <span><strong>Fast 50 Hz Balancing:</strong> Keep a steel ball centered on the screen and catch it quickly if you drop it at a corner or push it.</span>
+                <span><strong>Fast 50 Hz Balancing:</strong> Keep a steel ball centered on the 7-inch screen and catch it quickly if you drop it at a corner or push it.</span>
               </li>
               <li>
                 <span class="bullet-dot"></span>
@@ -168,7 +168,7 @@
               </li>
               <li>
                 <span class="bullet-dot"></span>
-                <span><strong>Custom KiCad PCB (Bonus):</strong> Build a 2-layer carrier board (<code>Servo-Carrier</code> Rev. F) through KFUPM DRL so the 5 V power bank powers the servos and QT Py cleanly without resets.</span>
+                <span><strong>Custom KiCad PCB (Bonus):</strong> Build a single-layer milled carrier board (<code>Servo-Carrier</code> Rev. F) through KFUPM DRL so the 5 V power bank powers the servos and QT Py cleanly without resets.</span>
               </li>
               <li>
                 <span class="bullet-dot"></span>
@@ -376,7 +376,7 @@
             <ul class="feature-list">
               <li>
                 <span class="bullet-dot"></span>
-                <span><strong>300 mm Screen Tray:</strong> Holds the resistive glass snugly with raised walls so the ball stays on the plate, plus a small side slot for the FPC connector.</span>
+                <span><strong>7-Inch Screen Tray:</strong> Holds the 7-inch diagonal resistive glass snugly with raised walls so the ball stays on the plate, plus a small side slot for the FPC connector.</span>
               </li>
               <li>
                 <span class="bullet-dot"></span>
@@ -388,7 +388,7 @@
               </li>
               <li>
                 <span class="bullet-dot"></span>
-                <span><strong>Software Calibration:</strong> Because servo horns never sit at an exact 1500 µs flat angle, we calibrated flat positions in code (<code>levelUs = {1395, 1565}</code>) and capped tilt to <code>±90 / ±60 µs</code>.</span>
+                <span><strong>Flat-Position Calibration:</strong> Because servo horns never sit at an exact 1500 µs flat angle, we calibrated the flat pulse widths (1395 µs X, 1565 µs Y) and capped tilt to ±90 / ±60 µs.</span>
               </li>
             </ul>
           </div>
@@ -400,25 +400,68 @@
     <section id="pcb">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-kicker">Electronics &amp; PCB</div>
-          <h2>Custom KiCad PCB (<code>Servo-Carrier</code> Rev. F)</h2>
+          <div class="section-kicker">Electronics, Schematics &amp; PCB Layout</div>
+          <h2>Custom Single-Layer KiCad PCB (<code>Servo-Carrier</code> Rev. F)</h2>
           <p>
             Two 20 kg servos pull big current spikes that easily crash a microcontroller on a breadboard.
-            We made a small 2-layer PCB in KiCad that takes 5 V from a power bank and splits it cleanly
-            to the servos and the QT Py CH552.
+            We designed a compact single-layer milled PCB in KiCad that takes 5 V from a USB-C power bank,
+            soft-starts a 470 µF bulk capacitor with dual P-MOSFETs, and feeds clean power to both servos
+            and the QT Py CH552 with zero vias and zero jumper wires.
           </p>
+        </div>
+
+        <!-- Schematics, Layout Drawing & Real Fabricated PCB -->
+        <div class="grid-3" style="margin-bottom:24px;">
+          <div class="card reveal" style="padding:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <h3 style="margin:0; font-size:1rem;">Circuit Schematic</h3>
+              <a class="btn btn-secondary btn-sm" href="assets/pcb/Schematic.pdf" target="_blank" rel="noopener">PDF</a>
+            </div>
+            <div class="gallery-item" style="height:215px; border-radius:10px; background:#fff;" data-full="assets/pcb/schematic.png" data-caption="Rev. F KiCad Schematic: USB-C 5V input (J1), dual AO3401A P-MOSFET soft-start + 470 uF capacitor (C14), B5819W diode (D2) to QT Py, servo headers (J4/J5), and touchscreen header (J6).">
+              <img src="assets/pcb/schematic.png" style="object-fit:contain; background:#fff; padding:4px;" alt="KiCad circuit schematic for QT Py, servos, and resistive panel" />
+            </div>
+            <p style="margin-top:10px; font-size:0.83rem;">
+              USB-C 5 V input with 5.1 kΩ CC resistors, dual AO3401A MOSFET soft-start, 470 µF cap, and B5819W diode isolating the QT Py. Click to zoom.
+            </p>
+          </div>
+
+          <div class="card reveal reveal-delay-1" style="padding:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <h3 style="margin:0; font-size:1rem;">PCB Layout &amp; Placement</h3>
+              <a class="btn btn-secondary btn-sm" href="assets/pcb/Placement.pdf" target="_blank" rel="noopener">PDF</a>
+            </div>
+            <div class="gallery-item" style="height:215px; border-radius:10px; background:#fff;" data-full="assets/pcb/placement.png" data-caption="Top assembly and placement drawing for USB-C dual-servo carrier Rev. F (42.5 x 32.5 mm, single-layer milled copper, 0 vias, 0 wire jumpers).">
+              <img src="assets/pcb/placement.png" style="object-fit:contain; background:#fff; padding:4px;" alt="Top assembly and component placement layout drawing for Servo-Carrier Rev. F" />
+            </div>
+            <p style="margin-top:10px; font-size:0.83rem;">
+              42.5 × 32.5 mm single-sided layout with all footprints on the top copper layer, 0 vias, and 0 wire jumpers. Click to zoom.
+            </p>
+          </div>
+
+          <div class="card reveal reveal-delay-2" style="padding:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <h3 style="margin:0; font-size:1rem;">Assembled Milled PCB</h3>
+              <a class="btn btn-primary btn-sm" href="assets/pcb/USB-C-Servo-Carrier-Single-Layer-Rev-F.zip" download>KiCad ZIP</a>
+            </div>
+            <div class="gallery-item" style="height:215px; border-radius:10px;" data-full="assets/pcb/pcb-assembled.jpg" data-caption="Fabricated and soldered single-layer Rev. F Servo-Carrier PCB with the Adafruit QT Py CH552, USB-C power port, 470 uF Rubycon capacitor, and headers.">
+              <img src="assets/pcb/pcb-assembled.jpg" alt="Real soldered single-layer Servo-Carrier PCB with QT Py CH552 and 470 uF capacitor" />
+            </div>
+            <p style="margin-top:10px; font-size:0.83rem;">
+              Our real milled &amp; soldered Rev. F board with the QT Py CH552, USB-C power jack, and 470 µF Rubycon bulk capacitor mounted.
+            </p>
+          </div>
         </div>
 
         <div class="grid-2" style="margin-bottom:24px;">
           <div class="viewer-frame reveal">
             <div class="viewer-toolbar">
-              <span class="viewer-title">Servo-Carrier Rev. F — 42.55 × 32.55 mm (Live Gerber Render)</span>
+              <span class="viewer-title">Servo-Carrier Rev. F — 42.50 × 32.50 mm (Live Gerber Render)</span>
               <a class="btn btn-primary btn-sm" href="assets/Servo-Carrier-gerbers.zip" download>Download Gerbers</a>
             </div>
             <canvas id="pcbCanvas" width="760" height="520"></canvas>
             <div class="layer-toggles">
               <label><input type="checkbox" id="chkFCu" checked /> Top Copper (F.Cu)</label>
-              <label><input type="checkbox" id="chkBCu" checked /> Bottom Copper (B.Cu)</label>
+              <label><input type="checkbox" id="chkBCu" /> Bottom Copper (Empty)</label>
               <label><input type="checkbox" id="chkSilk" checked /> Silkscreen</label>
               <label><input type="checkbox" id="chkDrill" checked /> Drill Holes</label>
               <label><input type="checkbox" id="chkPower" checked /> Animate 5V Power Flow</label>
@@ -426,13 +469,14 @@
           </div>
 
           <div class="card reveal reveal-delay-1">
-            <h3>PCB Design Notes (DRL Bonus)</h3>
+            <h3>PCB Design Notes &amp; Checks (DRL Bonus)</h3>
             <p>
-              Built in <strong>KiCad 10.0.7</strong> for fabrication at KFUPM's <strong>Dream Realization Lab (DRL)</strong>.
-              A regular <strong>5 V power bank</strong> plugs into the USB-C port and feeds parallel 5 V
-              rails to both servos and the QT Py CH552. We kept the USB-C port, servo headers, QT Py
-              socket, and touchscreen pins grouped tightly to avoid messy crossings, and the board passed
-              all DRC checks (<code>0.20 mm</code> clearance, <code>0.21 mm</code> min trace).
+              Built in <strong>KiCad 10.0.7</strong> for single-layer milling at KFUPM's
+              <strong>Dream Realization Lab (DRL)</strong>. A <strong>5 V power bank</strong> plugs into
+              <code>J1</code> (USB-C) and feeds the servos through dual <code>AO3401A</code> soft-start
+              MOSFETs and a <code>470 µF</code> reservoir cap, while a <code>B5819W</code> Schottky diode
+              feeds the QT Py CH552 so servo current spikes don't reset the chip. Passed all checks cleanly
+              with <strong>0 DRC errors</strong> and <strong>0 ERC errors/warnings</strong>.
             </p>
             <div class="table-wrap" style="margin-top:14px;">
               <table>
@@ -440,11 +484,11 @@
                   <tr><th>Parameter</th><th>Specification</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Board Name / Rev</td><td><code>Servo-Carrier</code> — Revision F</td></tr>
-                  <tr><td>EDA Software</td><td>KiCad 10.0.7</td></tr>
-                  <tr><td>Dimensions</td><td>42.55 mm × 32.55 mm</td></tr>
-                  <tr><td>Stackup</td><td>2-Layer FR4, 1.6 mm thick, 1 oz Cu</td></tr>
-                  <tr><td>Power Input</td><td>5 V Power Bank → parallel 5 V distribution</td></tr>
+                  <tr><td>Board Name / Rev</td><td><code>Servo-Carrier</code> — Single-Layer Rev. F</td></tr>
+                  <tr><td>Dimensions</td><td>42.50 mm × 32.50 mm (down from 74 × 57 mm Rev. C)</td></tr>
+                  <tr><td>Layers / Vias</td><td>1-Layer Front Copper + GND pour • 0 vias • 0 jumpers</td></tr>
+                  <tr><td>Power Circuit</td><td>USB-C 5 V → dual AO3401A soft-start + 470 µF + B5819W</td></tr>
+                  <tr><td>DRC / ERC Checks</td><td><code>0</code> DRC violations • <code>0</code> ERC errors/warnings</td></tr>
                   <tr><td>Min Trace / Clearance</td><td>0.21 mm trace / 0.20 mm clearance</td></tr>
                 </tbody>
               </table>
@@ -611,7 +655,7 @@
             <p>
               Inside ±5 counts of center, <code>P</code> turns off so the servos stop buzzing, while
               <code>D</code> still brakes the ball if it enters fast. Lift the ball and the plate eases
-              back flat to <code>levelUs</code>.
+              back to flat on its own.
             </p>
           </div>
         </div>
@@ -1038,18 +1082,18 @@ void main(void)
             <span class="app-tag">Limitation 1</span>
             <h3>Needs a Gyroscope for Tilted Surfaces</h3>
             <p>
-              Right now the code assumes the base is sitting on a flat table using fixed <code>levelUs</code>
-              numbers. If you put the rig on a slanted surface or carry it around, it has no gyroscope to
-              know which way is actually flat.
+              Right now the code assumes the base sits on a flat table using fixed neutral servo angles.
+              If you put the rig on a slanted surface or carry it around, it has no gyroscope to know
+              which way is actually flat.
             </p>
           </div>
           <div class="card reveal reveal-delay-1">
             <span class="app-tag">Limitation 2</span>
             <h3>8-Bit Screen Resolution &amp; Ball Weight</h3>
             <p>
-              An 8-bit ADC splits the 300 mm screen into 256 steps (~1.2 mm each), so we need a ±5 count
-              deadband to stop servo hum. Also, a resistive screen only tracks one point and needs a
-              heavy enough ball (like steel) to press the layers together.
+              An 8-bit ADC splits the 7-inch diagonal screen into 256 steps (~0.7 mm each), so we need a
+              ±5 count deadband to stop servo hum. Also, a resistive screen only tracks one point and needs
+              a heavy enough ball (like steel) to press the layers together.
             </p>
           </div>
           <div class="card reveal reveal-delay-2">
@@ -1058,7 +1102,7 @@ void main(void)
             <p>
               Cheap MG996R gearboxes have a bit of mechanical play and only update at 50 Hz. Since our
               simple code uses PD without an <code>I</code> term, a slightly uneven table can leave the
-              ball resting 2–3 counts off exact center unless you tweak <code>levelUs</code>.
+              ball resting 2–3 counts off exact center unless you re-trim the neutral flat angle.
             </p>
           </div>
         </div>
@@ -1103,14 +1147,14 @@ void main(void)
       </div>
     </section>
 
-    <!-- Conclusion, Team, AI Transparency & References -->
+    <!-- Conclusion, Team & References -->
     <section id="conclusion">
       <div class="container">
         <div class="section-header reveal">
           <div class="section-kicker">Wrap-Up &amp; References</div>
           <h2>Conclusion &amp; Team</h2>
           <p>
-            Final thoughts, who worked on what, our AI use note, and the references we used.
+            Final thoughts, individual contributions, and the references we used.
           </p>
         </div>
 
@@ -1118,51 +1162,45 @@ void main(void)
           <h3>Conclusion</h3>
           <p>
             We built <strong>Golden Ball</strong> from scratch for EE390 at KFUPM — combining our own
-            3D-printed gimbal, a custom KiCad power PCB (<code>Servo-Carrier</code> Rev. F), a 300 mm
-            resistive touchscreen, and a fast 50 Hz fixed-point PD controller on a tiny 8-bit CH552.
-            It catches and balances the steel ball reliably in real time, and all our STL, Gerber, and C
-            source files are right here to download.
+            3D-printed gimbal, a custom single-layer KiCad power PCB (<code>Servo-Carrier</code> Rev. F),
+            a 7-inch diagonal resistive touchscreen, and a fast 50 Hz fixed-point PD controller on an 8-bit
+            CH552. It catches and balances the steel ball reliably in real time, and all our STL, KiCad
+            schematic/layout, Gerber, and C source files are right here to download.
           </p>
         </div>
 
         <div class="grid-3" id="team" style="margin-bottom:20px;">
-          <div class="card team-card reveal">
+          <div class="card team-card reveal" style="align-items:flex-start;">
             <div class="avatar">AS</div>
             <div>
               <div class="team-name">Abdullah Siddiqui</div>
-              <div class="team-role">C Firmware, PD Tuning &amp; System Integration</div>
+              <div class="team-role" style="margin-top:4px;">3D mechanical design, initial PCB layout, final wiring, full system assembly, firmware development, and system testing &amp; calibration.</div>
             </div>
           </div>
-          <div class="card team-card reveal reveal-delay-1">
+          <div class="card team-card reveal reveal-delay-1" style="align-items:flex-start;">
             <div class="avatar">AS</div>
             <div>
               <div class="team-name">Abdulrahman Siddiqui</div>
-              <div class="team-role">3D CAD Gimbal Design, 3D Printing &amp; Build</div>
+              <div class="team-role" style="margin-top:4px;">Initial and final system and wiring design, helped in initial firmware, final PCB design, parts procurement, PCB assembly and testing.</div>
             </div>
           </div>
-          <div class="card team-card reveal reveal-delay-2">
+          <div class="card team-card reveal reveal-delay-2" style="align-items:flex-start;">
             <div class="avatar">MT</div>
             <div>
-              <div class="team-name">Moneer Toha</div>
-              <div class="team-role">KiCad PCB Design, Power &amp; Hardware Testing</div>
+              <div class="team-name">Moneeruzzama Toha</div>
+              <div class="team-role" style="margin-top:4px;">Component testing, resistive touchscreen pinout identification, wiring assistance, centre and corner coordinate calibration, system troubleshooting, and helped with firmware setup and PID tuning.</div>
             </div>
           </div>
         </div>
 
-        <div class="grid-2" style="margin-bottom:24px;">
-          <div class="card reveal">
-            <h3>Course &amp; Instructor</h3>
-            <p style="margin-bottom:6px;"><strong>Instructor:</strong> Dr. Ali Abeladi</p>
-            <p style="margin-bottom:6px;"><strong>Course:</strong> EE390 — Digital Systems Engineering (Term 261)</p>
-            <p><strong>University:</strong> King Fahd University of Petroleum &amp; Minerals (KFUPM)</p>
+        <div class="card reveal" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:24px;">
+          <div>
+            <div class="team-role" style="text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); font-family:var(--font-mono); font-size:0.75rem;">Course Instructor</div>
+            <div class="team-name" style="font-size:1.15rem; margin-top:2px;">Dr. Ali Albeladi</div>
           </div>
-          <div class="card reveal reveal-delay-1">
-            <h3>AI Use Note</h3>
-            <p>
-              Following the EE390 AI policy, we used AI tools to clean up and comment our C code, help port
-              it to Keil C51, and build this project webpage. We built, wired, calibrated, and tested the
-              hardware ourselves and can explain every part of the circuit and code.
-            </p>
+          <div style="text-align:right;">
+            <div class="team-name" style="font-size:1rem;">King Fahd University of Petroleum &amp; Minerals (KFUPM)</div>
+            <div class="team-role">EE390 — Digital Systems Engineering (Term 261)</div>
           </div>
         </div>
 
